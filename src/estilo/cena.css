@@ -1,5 +1,6 @@
-.cena{position:relative;z-index:1;height:590svh}
-.cena__alvo{position:absolute;top:315svh}
+/* presa por 3,95 telas (MARCOS.fim + 1): na última, a próxima seção sobe por cima dela */
+.cena{position:relative;z-index:1;height:495svh;margin-bottom:-100svh}
+.cena__alvo{position:absolute;top:282svh}
 .palco{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--preto);touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .palco__canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .reserva{display:none}
@@ -83,3 +84,5 @@
   .olhos{grid-column:1/-1;width:100%;justify-content:space-between;margin:0}
   .iris{width:52px}
 }
+
+.sabor,.sabor__nome{will-change:translate}

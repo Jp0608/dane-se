@@ -79,7 +79,7 @@ export function ligaTopo() {
     for (const s of todas) if (s.l.top <= y) claro = s.e.classList.contains('cena') ? topo.dataset.cena === '#141314' : !!s.c;
     if (menu.classList.contains('aberto')) claro = true;
     topo.classList.toggle('claro', claro);
-    const d = tela.y - ult; if (Math.abs(d) > 6) { topo.classList.toggle('escondido', d > 0 && tela.y > tela.h * 0.6 && !menu.classList.contains('aberto') && (estreito() || tela.y > tela.h * 4.6)); ult = tela.y; }
+    const d = tela.y - ult; if (Math.abs(d) > 6) { topo.classList.toggle('escondido', d > 0 && tela.y > tela.h * 0.6 && !menu.classList.contains('aberto') && (estreito() || tela.y > tela.h * 3.2)); ult = tela.y; }
   });
   const abre = (sim) => { if (sim) menu.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.toggle('aberto', sim)));
     botao.setAttribute('aria-expanded', sim); botao.textContent = sim ? 'Fechar' : 'Menu'; if (sim) lenis?.stop(); else { lenis?.start(); setTimeout(() => { if (botao.getAttribute('aria-expanded') === 'false') menu.hidden = true; }, 650); } };

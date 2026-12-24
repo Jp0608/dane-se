@@ -27,7 +27,7 @@ const saida = (t) => 1 - (1 - t) ** 4;
 function medidas() {
   const a = tela.w / tela.h;
   if (estreito() || a < 0.85) return { hero: { x: 0.29, h: 0.5, pe: 0.78, espelho: 0.35 }, fila: { h: Math.min(0.3, 0.62 * a), passo: 0.168, pe: 0.66, zig: 0.55 }, sabor: { x: 0.5, y: 0.45, h: 0.5 }, tomba: 0.1 };
-  return { hero: { x: 0.592, h: 0.75, pe: 0.93 }, fila: { h: Math.min(0.54, 0.41 * a), passo: 0.168, pe: 0.79, zig: 0 }, sabor: { x: 0.5, y: 0.535, h: 0.8 }, tomba: 0.13 };
+  return { hero: { x: 0.592, h: 0.75, pe: 0.93 }, fila: { h: Math.min(0.54, 0.41 * a), passo: 0.168, pe: 0.79, zig: 0 }, sabor: { x: 0.5, y: 0.53, h: 0.76 }, tomba: 0.13 };
 }
 
 export async function criaPalco(canvas, progresso = () => {}) {
@@ -131,7 +131,7 @@ export async function criaPalco(canvas, progresso = () => {}) {
 
     // parada também vive: boia, balança, solta marolas e, de tempos em tempos, dá uma volta inteira
     const calma = REDUZIDO ? 0 : saida(entrada.v), solo = calma * (1 - paraFila);
-    const parada = !REDUZIDO && entrada.v >= 1 && !arrasto.ativo && (p < 0.12 || (p > MARCOS.sabor && !troca.anda));
+    const parada = !REDUZIDO && entrada.v >= 1 && !arrasto.ativo && (p < 0.12 || (p > MARCOS.sabor && p < MARCOS.fim && !troca.anda));
     if (!parada) proximoGiro = Math.max(proximoGiro, t + 2.6);
     else if (t > proximoGiro) { proximoGiro = t + 6.4; gsap.to(volta360, { v: Math.round(volta360.v) + 1, duration: 1.9, ease: 'power3.inOut' }); if (p < 0.12) { lago.onda(X(M.hero.x), 0.3, t, 1.2); gotasVoam.joga(X(M.hero.x), chaoY + 0.02, 0.1, 18, 0.7, M.hero.h * V * 0.2); } }
     if (calma && lago.malha.visible && t > marola) { marola = t + 1.7; const i = p < 0.3 ? MEIO : Math.floor(Math.random() * 5); if (latas[i].base.visible) lago.onda(latas[i].base.position.x, 0.25, t, 0.75); }
@@ -144,9 +144,11 @@ export async function criaPalco(canvas, progresso = () => {}) {
     const chegou = saida(entrada.v), pePe = lerp(peH, peF, paraFila) + s;
     let ym = lerp(pePe, Y(M.sabor.y), paraSabor) - (1 - chegou) * s * 2.15;
     const flut = REDUZIDO ? 0 : Math.sin(t * 1.1) * 0.018 * paraSabor; ym += flut + Math.sin(pulo.v * Math.PI) * 0.2 + calma * (1 - paraSabor) * (Math.sin(t * 1.5) * 0.034 - 0.02);
+    // a saída: enquanto a próxima seção sobe, a lata tomba, gira e mergulha atrás dela
+    const cai = REDUZIDO ? 0 : faixa(p, MARCOS.fim, MARCOS.fim + 1), queda = cai ** 1.5; ym -= queda * V * 0.95;
     l.base.position.set(xm, ym, 0); l.base.scale.setScalar(s);
-    l.base.rotation.set((ry - 0.5) * 0.12 * paraSabor, 0, -M.tomba * paraSabor + calma * Math.sin(t * 1.15) * 0.028 * (solo + paraSabor));
-    l.giro.rotation.y = (rx - M.hero.x) * 0.5 * (1 - paraFila * 0.6) + (paraFila + paraSabor) * Math.PI * 2 + pulo.v * Math.PI * 2 + (1 - chegou) * -2.6 + arrasto.extra + volta360.v * Math.PI * 2 + solo * Math.sin(t * 0.8) * 0.3;
+    l.base.rotation.set((ry - 0.5) * 0.12 * paraSabor, 0, -M.tomba * paraSabor + calma * Math.sin(t * 1.15) * 0.028 * (solo + paraSabor) - queda * 0.75);
+    l.giro.rotation.y = (rx - M.hero.x) * 0.5 * (1 - paraFila * 0.6) + (paraFila + paraSabor) * Math.PI * 2 + (pulo.v + queda) * Math.PI * 2 + (1 - chegou) * -2.6 + arrasto.extra + volta360.v * Math.PI * 2 + solo * Math.sin(t * 0.8) * 0.3;
     // o olho segue o cursor
     const ex = clamp((rx - (xm / (V * aspecto) + 0.5)) * 2.2, -1, 1), ey = clamp((ry - (0.5 - ym / V)) * 2, -1, 1);
     olho.x = amortece(olho.x, ex * 0.34, 7, dt); olho.y = amortece(olho.y, ey * 0.24, 7, dt);

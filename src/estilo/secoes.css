@@ -12,7 +12,7 @@
 .manda__motivos button{min-height:46px;padding:0 16px;background:#dedad5;font-weight:600;transition:background .2s,color .2s,transform .25s var(--sai)}
 .manda__motivos button:active{transform:scale(.95)}
 @media (hover:hover){.manda__motivos button:hover{background:var(--tinta);color:#fff}}
-.cartaz{--f:var(--rosa);--l:var(--tinta);position:relative;display:flex;flex-direction:column;justify-content:center;gap:3svh;padding:90px clamp(20px,3.4vw,60px) 40px;background:var(--f);color:var(--l);overflow:hidden;transition:background .3s}
+.cartaz{--f:var(--lima);--l:var(--tinta);position:relative;display:flex;flex-direction:column;justify-content:center;gap:3svh;padding:90px clamp(20px,3.4vw,60px) 40px;background:var(--f);color:var(--l);overflow:hidden;transition:background .3s}
 .cartaz__motivo{font:400 4rem/.92 var(--display)}
 .cartaz__motivo span{display:inline-block;transform-origin:0 100%;white-space:nowrap}
 .cartaz__carimbo{color:#fff;width:min(100%,86svh)}

@@ -69,7 +69,8 @@ function recua() {
   aCadaQuadro(() => { for (const p of pares) {
     const k = 1 - clamp(p.prox.top / tela.h);
     if (k === p.k) continue; p.k = k; p.alvo.classList.toggle('coberta', k === 1);
-    p.alvo.style.transform = k ? `scale(${(1 - k * 0.12).toFixed(4)}) rotate(${(k * (p.i % 2 ? 2.4 : -2.4)).toFixed(3)}deg)` : '';
+    // a cena da lata tem a saída dela (palco.js e cena.js): não recua
+    if (p.i) p.alvo.style.transform = k ? `scale(${(1 - k * 0.12).toFixed(4)}) rotate(${(k * (p.i % 2 ? 2.4 : -2.4)).toFixed(3)}deg)` : '';
     p.alvo.style.opacity = k === 1 ? 0 : '';   // já toda coberta: não aparece atrás quando a de cima tombar
   } });
 }

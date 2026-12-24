@@ -62,9 +62,13 @@ export function ligaCena(palco) {
   const vira = (f) => { if (f === fase) return; fase = f; el.classList.remove('em-hero', 'em-fila', 'em-sabor'); if (f) el.classList.add(`em-${f}`);
     if (f === 'sabor') ajusta(); if (f === 'sabor' && !REDUZIDO) gsap.fromTo($$('.corte span', nome), { yPercent: 105 }, { yPercent: 0, duration: 1, ease: 'expo.out', stagger: 0.08 }); };
 
+  const ficha = $('.sabor'), reserva = $('.reserva'); let saiu = -1;
   const solta = { x: 0, y: 0 }; let cheio = 0;
   const pinta = (p, olho) => {
     if (!REDUZIDO && p < MARCOS.palavras + 0.1) { const t = performance.now() / 1000; solta.x += ((tela.temMouse ? tela.px - 0.5 : 0) * -34 - solta.x) * 0.07; solta.y += ((tela.temMouse ? tela.py - 0.5 : 0) * -20 - solta.y) * 0.07; dane.style.translate = `${solta.x.toFixed(1)}px ${(solta.y + Math.sin(t * 1.1) * 6).toFixed(1)}px`; se.style.translate = `${(solta.x * 1.5).toFixed(1)}px ${(solta.y * 1.5 + Math.sin(t * 1.1 + 1.4) * 8).toFixed(1)}px`; }
+    // a descida: o nome e a ficha sobem com a página, cada um no seu passo
+    const sai = REDUZIDO ? 0 : faixa(p, MARCOS.fim, MARCOS.fim + 1);
+    if (sai !== saiu) { saiu = sai; nome.style.translate = `0 ${(-sai * 0.8 * tela.h).toFixed(1)}px`; ficha.style.translate = `0 ${(-sai * 0.5 * tela.h).toFixed(1)}px`; if (tela.w < 768) ficha.style.opacity = sai ? (1 - Math.min(1, sai * 5)).toFixed(3) : ''; if (!palco) reserva.style.translate = `0 ${(sai * 0.9 * tela.h).toFixed(1)}px`; }
     const some = io(faixa(p, 0.04, MARCOS.palavras));
     // cada lado some por inteiro atrás da lata; no celular, sobe e desce
     if (emPe()) { dane.style.transform = `translate3d(${-108 * Math.max(some, entrada.v)}%,0,0)`; se.style.transform = `translate3d(${118 * Math.max(some, entrada.v)}%,0,0)`; }
