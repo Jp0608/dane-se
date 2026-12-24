@@ -1,0 +1,85 @@
+.cena{position:relative;z-index:1;height:590svh}
+.cena__alvo{position:absolute;top:315svh}
+.palco{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--preto);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.palco__canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.reserva{display:none}
+/* o nome gigante: DANE termina atrás da lata, -SE sai do outro lado */
+.nome{--lata:29.25svh;--u:min((59.2vw - var(--m) - var(--lata)/2 + 1.2vw)/2227,(40.8vw - var(--m) - var(--lata)/2 + 1vw)/1362,(47svh - 84px)/935);position:absolute;inset:0;color:#fff}
+.nome__lado{position:absolute;overflow:hidden;top:0;bottom:0}
+.nome__anda{position:absolute;will-change:transform}
+.nome svg{width:100%;height:auto}
+.nome__lado--dane{left:0;width:59.2%}
+.nome__lado--se{left:59.2%;right:0}
+.nome__lado--dane .nome__anda{right:calc(var(--lata)/2 - 1.2vw);width:calc(2227*var(--u));top:calc(47% - 935*var(--u))}
+.nome__lado--se .nome__anda{left:calc(var(--lata)/2 - 1vw);width:calc(1362*var(--u));top:calc(47% - 918*var(--u))}
+.hero__texto{position:absolute;left:var(--m);bottom:calc(var(--m) + 6px);width:min(25rem,36vw)}
+.hero__texto p{font-size:var(--fala);line-height:1.32;font-weight:500}
+.hero__acoes{display:flex;align-items:center;flex-wrap:wrap;gap:12px 26px;margin-top:26px}
+.hero__texto,.fila,.sabor{transition:opacity .45s,transform .7s var(--sai),visibility 0s .45s;opacity:0;visibility:hidden;transform:translateY(24px)}
+.em-hero .hero__texto,.em-fila .fila,.em-sabor .sabor{opacity:1;visibility:visible;transform:none;transition:opacity .6s,transform 1s var(--sai),visibility 0s}
+.fila{position:absolute;inset:0;pointer-events:none}
+.fila h2{position:absolute;left:var(--m);right:var(--m);top:clamp(92px,13svh,130px);text-align:center;font-size:clamp(2rem,4.4vw,4.9rem)}
+.fila__nomes{position:absolute;left:0;right:0;top:85.5%;height:60px}
+.fila__nomes li{position:absolute;left:calc(50% + (var(--i) - 2)*16.8%);transform:translateX(-50%)}
+.fila__nomes button{pointer-events:auto;min-height:48px;padding:0 14px;font:400 clamp(1rem,1.55vw,1.6rem)/1 var(--display);white-space:nowrap;transition:color .25s}
+@media (hover:hover){.fila__nomes button:hover{color:var(--rosa)}}
+/* o painel do sabor: a cor sai do olho da lata */
+.painel{position:absolute;inset:0;background:var(--rosa);clip-path:circle(0 at 50% 50%);will-change:clip-path}
+.sabor__nome{position:absolute;inset:0;padding-top:84px;display:grid;align-content:center;justify-items:center;font:400 10vw/.84 var(--display);color:var(--letra,#141314);opacity:.004;text-align:center}
+.em-sabor .sabor__nome{opacity:1}
+.sabor__nome .corte{display:block;overflow:hidden;padding:.24em 0 .02em;margin-top:-.15em}
+.sabor__nome .corte span{display:block;white-space:nowrap;will-change:transform}
+.sabor{position:absolute;inset:0;color:var(--letra,#141314);pointer-events:none}
+.sabor a,.sabor button{pointer-events:auto}
+.sabor__ficha{position:absolute;left:var(--m);bottom:var(--m);width:min(29rem,34vw)}
+.sabor__frase{font-size:var(--fala);line-height:1.28;font-weight:550;min-height:2.56em}
+.sabor dl{display:flex;gap:clamp(18px,2.4vw,40px);margin-top:20px}
+.sabor dl div{display:flex;flex-direction:column-reverse}
+.sabor dd{font:400 clamp(2.2rem,4vw,4.2rem)/.9 var(--display);font-variant-numeric:tabular-nums}
+.sabor dt{font-weight:600;line-height:1.25;margin-top:6px}
+.sabor__compra{position:absolute;right:var(--m);bottom:var(--m);display:grid;justify-items:end;gap:16px}
+.olhos{display:flex;gap:10px;margin-bottom:8px}
+.iris{width:clamp(46px,4.6vw,66px);aspect-ratio:1;border-radius:50%;overflow:hidden;transition:transform .45s var(--sai);background:#fff}
+.iris img{width:100%;transform:scale(1.04);transition:transform .6s var(--sai)}
+.iris[aria-pressed=true]{transform:scale(1.18) translateY(-4px)}
+.iris[aria-pressed=false]{clip-path:ellipse(50% 27% at 50% 50%)}
+.iris[aria-pressed=true]{clip-path:ellipse(50% 50% at 50% 50%)}
+.iris{transition:transform .45s var(--sai),clip-path .45s var(--sai)}
+.iris:focus-visible{outline-offset:-4px;outline-color:var(--tinta)}
+@media (hover:hover){.iris:hover{clip-path:ellipse(50% 42% at 50% 50%)}.iris[aria-pressed=true]:hover{clip-path:ellipse(50% 50% at 50% 50%)}}
+.sabor__preco{white-space:nowrap;font-size:var(--corpo);font-weight:600}
+.sabor__preco b{font:400 1.7em/1 var(--display);margin-right:.25em}
+/* sem WebGL: a foto no lugar da lata */
+.sem-3d .palco__canvas{display:none}
+.sem-3d .reserva{display:block;position:absolute;inset:0;pointer-events:none}
+.reserva img{position:absolute;width:auto;transform:translateX(-50%);transition:opacity .4s,left .6s var(--sai)}
+.reserva__lata{left:50%;top:13svh}
+.em-hero .reserva__lata{left:59.2%}
+.em-fila .reserva__lata{opacity:0}
+.reserva__uma{left:calc(50% + (var(--i) - 2)*16.8%);bottom:19svh;height:55svh;opacity:0}
+.em-fila .reserva__uma{opacity:1}
+.sem-3d .reserva__lata{height:74svh}
+@media (max-width:767px),(max-aspect-ratio:17/20){
+  .nome__lado{left:0!important;right:0;width:100%!important}
+  .nome__lado--dane .nome__anda{left:var(--m);right:auto;width:calc(100% - 2*var(--m));top:clamp(78px,11svh,104px)}
+  .nome__lado--se .nome__anda{left:auto;right:var(--m);width:58%;top:calc(clamp(78px,11svh,104px) + 37vw)}
+  .hero__texto{right:var(--m);width:auto;bottom:calc(20px + env(safe-area-inset-bottom))}
+  .hero__texto p{font-size:1.1rem;line-height:1.35}
+  .hero__acoes{margin-top:12px}
+  .fila h2{top:19svh}
+  .sem-3d .reserva__lata{height:50svh;top:18svh}
+  .em-hero .reserva__lata{left:29%;top:27svh}
+  .reserva__uma{left:calc(50% + (var(--i) - 2)*17%);height:27svh;bottom:33svh}
+  .fila__nomes{top:71%;height:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;padding:0 var(--m)}
+  .fila__nomes li{position:static;transform:none}
+  .fila__nomes button{font-size:1.15rem;padding:0 12px}
+  .sabor__nome{align-content:start;padding-top:clamp(78px,11svh,104px)}
+  .sabor__ficha{right:var(--m);width:auto;bottom:calc(172px + env(safe-area-inset-bottom))}
+  .sabor__frase{display:none}
+  .sabor dl{justify-content:space-between;margin:0}
+  .sabor dd{font-size:2rem}
+  .sabor dt{font-size:1rem}
+  .sabor__compra{left:var(--m);bottom:calc(16px + env(safe-area-inset-bottom));grid-template-columns:1fr auto;align-items:center;justify-items:start;gap:12px}
+  .olhos{grid-column:1/-1;width:100%;justify-content:space-between;margin:0}
+  .iris{width:52px}
+}

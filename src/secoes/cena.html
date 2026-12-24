@@ -1,0 +1,36 @@
+<section class="cena" id="inicio" aria-label="A lata">
+  <div class="palco">
+    <h1 class="nome" aria-label="Dane-se, energético sem açúcar">
+      <span class="nome__lado nome__lado--dane"><span class="nome__anda"><!-- @svg dane --></span></span>
+      <span class="nome__lado nome__lado--se"><span class="nome__anda"><!-- @svg se --></span></span>
+    </h1>
+    <div class="painel" aria-hidden="true"></div>
+    <p class="sabor__nome" aria-hidden="true"></p>
+    <canvas class="palco__canvas" aria-hidden="true"></canvas>
+    <div class="reserva" aria-hidden="true"><img class="reserva__lata" src="./img/lata-melancia.webp" alt="" width="450" height="1146" loading="lazy"><img class="reserva__uma" style="--i:0" src="./img/lata-original.webp" alt="" width="450" height="1146" loading="lazy"><img class="reserva__uma" style="--i:1" src="./img/lata-manga.webp" alt="" width="450" height="1146" loading="lazy"><img class="reserva__uma" style="--i:2" src="./img/lata-melancia.webp" alt="" width="450" height="1146" loading="lazy"><img class="reserva__uma" style="--i:3" src="./img/lata-limao.webp" alt="" width="450" height="1146" loading="lazy"><img class="reserva__uma" style="--i:4" src="./img/lata-maca.webp" alt="" width="450" height="1146" loading="lazy"></div>
+
+    <div class="hero__texto">
+      <p>Energético sem açúcar, com cafeína do guaraná e no máximo 10 calorias por lata.</p>
+      <div class="hero__acoes"><a class="botao botao--cheio" href="#sabores"><span>Escolher o sabor</span></a><a class="link" href="#loja">Ir para a loja</a><button class="link calma-mov" type="button" data-movimento="nao">Desligar animações</button><button class="botao liga-mov" type="button" data-movimento="sim"><span>Ligar animações</span></button></div>
+    </div>
+
+    <div class="fila">
+      <h2>Cinco jeitos de mandar um dane-se</h2>
+      <ul class="fila__nomes"><!-- @lista fila --></ul>
+    </div>
+
+    <div class="sabor" aria-live="polite">
+      <h2 class="so-leitor" data-nome></h2>
+      <div class="sabor__ficha">
+        <p class="sabor__frase" data-frase></p>
+        <dl><div><dt>calorias</dt><dd data-kcal></dd></div><div><dt>mg de cafeína</dt><dd data-cafeina></dd></div><div><dt>açúcar</dt><dd>0</dd></div></dl>
+      </div>
+      <div class="sabor__compra">
+        <ul class="olhos" aria-label="Escolha o sabor"><!-- @lista olhos --></ul>
+        <p class="sabor__preco"><b data-preco></b> <span data-pacote></span></p>
+        <a class="botao botao--tinta" data-link href="#loja" target="_blank" rel="noopener"><span data-acao>Comprar</span></a>
+      </div>
+    </div>
+  </div>
+  <span class="cena__alvo" id="sabores"></span>
+</section>

@@ -1,0 +1,61 @@
+:root{--mola:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1)}
+/* título carimbado: cada letra bate no papel */
+.pal{display:inline-block;white-space:nowrap}
+.letra{display:inline-block}
+.js:not(.reduzido) .carimbado{opacity:1;transform:none}
+.js:not(.reduzido) .carimbado .letra{opacity:0;transform:translateY(-.35em) scale(2.1) rotate(var(--g))}
+.js:not(.reduzido) .carimbado.bateu .letra,.js:not(.reduzido) .em-fila .carimbado .letra{opacity:1;transform:none;transition:opacity .12s,transform .75s var(--mola);transition-delay:calc(var(--n)*24ms)}
+/* olhos do trilho */
+.olhao{flex:1;min-height:0;position:relative;overflow:hidden;margin-inline:calc(-1*clamp(24px,3vw,52px))}
+.olhao__dentro{position:absolute;inset:0;will-change:transform}
+.quadro .olhao img{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;object-fit:cover}
+.quadro .olhao img+img{inset:auto;will-change:transform}
+.duelo>div::after{transition:transform 1.1s var(--mola)}
+.js:not(.reduzido) .duelo:not(.cresceu)>div::after{transform:scaleY(0)}
+.duelo__eles::after{transition-delay:.35s}
+/* a faixa que corre */
+.loja{overflow:clip}
+.faixa{margin:0 calc(-1*var(--m) - 20px) clamp(36px,4.6vw,70px);padding:clamp(12px,1.4vw,22px) 0;background:var(--rosa);color:var(--tinta);rotate:-1.6deg;overflow:clip}
+.faixa__anda{display:flex;align-items:center;width:max-content;font:400 clamp(1.9rem,4.4vw,4.6rem)/1 var(--display);will-change:transform}
+.faixa__anda>*{flex:none;margin-right:clamp(16px,2vw,34px)}
+.faixa__anda img{width:1em;height:1em;border-radius:50%}
+/* latas da loja: pulam de baixo do cartão e ficam dançando */
+@keyframes pula{0%{transform:translateY(85%) rotate(18deg)}100%{transform:none}}
+@keyframes danca{from{rotate:-1.7deg}to{rotate:1.7deg}}
+@keyframes balanca{from{rotate:-13deg}to{rotate:-4deg}}
+.produto__latas img{transform-origin:50% 100%}
+.js:not(.reduzido) .produto:not(.dentro-da-tela) .produto__latas img{transform:translateY(85%) rotate(18deg)}
+.js:not(.reduzido) .produto.dentro-da-tela .produto__latas img{animation:pula 1.1s var(--mola) calc(var(--o,0)*75ms + var(--k,0)*80ms) backwards,danca 1.9s ease-in-out calc(var(--k,0)*-.45s) infinite alternate}
+.produto__latas img:nth-child(2){--k:1}.produto__latas img:nth-child(3){--k:2}.produto__latas img:nth-child(4){--k:3}.produto__latas img:nth-child(5){--k:4}
+html:not(.reduzido) .perguntas__lado img{animation:balanca 2.6s ease-in-out infinite alternate}
+.js:not(.reduzido) .perguntas details[data-entra]{transform:translateX(90px)}
+.js:not(.reduzido) .perguntas details[data-entra].dentro-da-tela{transform:none}
+.sobre__foto,.revenda img{will-change:transform}
+.moldura{display:block;overflow:hidden}
+.revenda img{height:100svh;width:100%;object-fit:cover;object-position:60% 50%;transform-origin:20% 100%}
+.sobre__texto,.revenda__texto{position:relative;z-index:1}
+@media (max-width:860px){.revenda img{height:52svh;object-position:60% 40%}}
+.mar__garrafa img{transform-origin:50% 88%}
+.sobre{overflow:hidden}
+/* ligar e desligar o movimento */
+.liga-mov,.calma-mov{display:none}
+.pediu-calma:not(.reduzido) .calma-mov{display:inline-block}
+.reduzido .liga-mov{display:inline-flex}
+.reduzido .so-movendo{display:none}
+.hero__acoes .liga-mov{--b:var(--rosa);--t:var(--tinta);--h:#fff}
+.rodape__mov{grid-column:1/-1}
+.rodape__mov button{min-height:44px;text-decoration:underline}
+/* as cinco latas dançam em cima do título do trilho */
+.quadro__latas{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:space-between;gap:2%;padding-right:clamp(0px,2vw,30px)}
+.quadro .quadro__latas img{flex:0 1 auto;width:18%;height:auto;max-height:100%;margin:0;object-fit:contain;transform-origin:50% 100%}
+html:not(.reduzido) .quadro__latas img{animation:danca 1.1s ease-in-out var(--d,0s) infinite alternate,saltita 1.1s ease-out var(--d,0s) infinite alternate}
+.quadro__latas img:nth-child(2n){--d:-1.1s}
+.quadro__latas img:nth-child(3n){--d:-.6s}
+@keyframes saltita{from{translate:0 0}to{translate:0 -9%}}
+html .fora img{animation-play-state:paused!important}
+html .coberta img{animation:none!important}
+/* aquecimento atrás da abertura (main.js); o fundo quase opaco impede o navegador de pular o desenho */
+.aquece .abertura{background:rgba(11,10,11,.995)!important}
+.aquece .fila,.aquece .sabor,.aquece .sabor__nome,.aquece .fila .letra{opacity:1!important;visibility:visible!important;transition:none!important}
+/* o rodapé cobre a tela inteira: a seção presa atrás dele nunca aparece embaixo */
+.rodape{min-height:100lvh;display:flex;flex-direction:column;justify-content:space-between}
