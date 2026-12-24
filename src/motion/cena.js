@@ -62,7 +62,7 @@ export function ligaCena(palco) {
   const vira = (f) => { if (f === fase) return; fase = f; el.classList.remove('em-hero', 'em-fila', 'em-sabor'); if (f) el.classList.add(`em-${f}`);
     if (f === 'sabor') ajusta(); if (f === 'sabor' && !REDUZIDO) gsap.fromTo($$('.corte span', nome), { yPercent: 105 }, { yPercent: 0, duration: 1, ease: 'expo.out', stagger: 0.08 }); };
 
-  const solta = { x: 0, y: 0 };
+  const solta = { x: 0, y: 0 }; let cheio = 0;
   const pinta = (p, olho) => {
     if (!REDUZIDO && p < MARCOS.palavras + 0.1) { const t = performance.now() / 1000; solta.x += ((tela.temMouse ? tela.px - 0.5 : 0) * -34 - solta.x) * 0.07; solta.y += ((tela.temMouse ? tela.py - 0.5 : 0) * -20 - solta.y) * 0.07; dane.style.translate = `${solta.x.toFixed(1)}px ${(solta.y + Math.sin(t * 1.1) * 6).toFixed(1)}px`; se.style.translate = `${(solta.x * 1.5).toFixed(1)}px ${(solta.y * 1.5 + Math.sin(t * 1.1 + 1.4) * 8).toFixed(1)}px`; }
     const some = io(faixa(p, 0.04, MARCOS.palavras));
@@ -70,7 +70,10 @@ export function ligaCena(palco) {
     if (emPe()) { dane.style.transform = `translate3d(${-108 * Math.max(some, entrada.v)}%,0,0)`; se.style.transform = `translate3d(${118 * Math.max(some, entrada.v)}%,0,0)`; }
     else { const w = tela.w * 0.66 * Math.max(some, entrada.v); dane.style.transform = `translate3d(${w}px,${-w * 0.17}px,0)`; se.style.transform = `translate3d(${-w * 0.62}px,${w * 0.1}px,0)`; }
     const abre = faixa(p, MARCOS.junta + 0.12, MARCOS.sabor - 0.02), r = (abre * abre * (3 - 2 * abre)) * 1.32;
-    painel.style.clipPath = abre >= 1 ? 'none' : `circle(${(r * Math.hypot(tela.w, tela.h)).toFixed(1)}px at ${(olho[0] * 100).toFixed(2)}% ${(olho[1] * 100).toFixed(2)}%)`;
+// um círculo pronto que só cresce: a placa amplia, nada é repintado
+    const g = 2 * r * Math.hypot(tela.w, tela.h) / Math.max(tela.w, tela.h);
+    if (abre < 1 || g !== cheio) painel.style.transform = `translate3d(${(olho[0] * tela.w).toFixed(1)}px,${(olho[1] * tela.h).toFixed(1)}px,0) scale(${g.toFixed(4)})`;
+    cheio = abre >= 1 ? g : 0;
     vira(p < 0.16 ? 'hero' : p > MARCOS.fila - 0.12 && p < MARCOS.junta - 0.03 ? 'fila' : p > MARCOS.sabor - 0.18 ? 'sabor' : '');
     const cor = p > MARCOS.sabor - 0.25 ? SABORES[atual].letra : '#ffffff'; if (topo.dataset.cena !== cor) topo.dataset.cena = cor;
   };

@@ -24,7 +24,7 @@
 .fila__nomes button{pointer-events:auto;min-height:48px;padding:0 14px;font:400 clamp(1rem,1.55vw,1.6rem)/1 var(--display);white-space:nowrap;transition:color .25s}
 @media (hover:hover){.fila__nomes button:hover{color:var(--rosa)}}
 /* o painel do sabor: a cor sai do olho da lata */
-.painel{position:absolute;inset:0;background:var(--rosa);clip-path:circle(0 at 50% 50%);will-change:clip-path}
+.painel{position:absolute;left:-50vmax;top:-50vmax;width:100vmax;height:100vmax;border-radius:50%;background:var(--rosa);transform:scale(0);will-change:transform}
 .sabor__nome{position:absolute;inset:0;padding-top:84px;display:grid;align-content:center;justify-items:center;font:400 10vw/.84 var(--display);color:var(--letra,#141314);opacity:.004;text-align:center}
 .em-sabor .sabor__nome{opacity:1}
 .sabor__nome .corte{display:block;overflow:hidden;padding:.24em 0 .02em;margin-top:-.15em}
